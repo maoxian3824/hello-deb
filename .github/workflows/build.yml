@@ -105,8 +105,8 @@ jobs:
           cd release-files
           ls -lh
           TAG="${GITHUB_REF#refs/tags/}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" ./*.deb ./SHA256SUMS.txt --clobber
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" ./*.deb ./SHA256SUMS.txt --clobber
           else
-            gh release create "$TAG" ./*.deb ./SHA256SUMS.txt --title "hello-deb $TAG" --generate-notes
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" ./*.deb ./SHA256SUMS.txt --title "hello-deb $TAG" --generate-notes
           fi
